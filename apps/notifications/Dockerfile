@@ -19,7 +19,7 @@ COPY . .
 RUN yarn build notifications
 
 # Expose NestJS port
-EXPOSE 4004
+EXPOSE 4003
 
 # Add post-deploy script
 CMD ["node", "dist/apps/notifications/main"]

@@ -19,7 +19,7 @@ COPY . .
 RUN yarn build onboarding
 
 # Expose NestJS port
-EXPOSE 4005
+EXPOSE 4004
 
 # Add post-deploy script
 CMD ["node", "dist/apps/onboarding/main"]
