@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      NAMESPACE: phenmy
+      NAMESPACE: smarzzle
 
     steps:
       - name: Checkout code
@@ -21,7 +21,7 @@ jobs:
       - name: Get next version tag
         id: version
         run: |
-          IMAGE="$NAMESPACE/smarzzle-gateway"
+          IMAGE="$NAMESPACE/sma-gateway"
           latest=$(curl -s "https://hub.docker.com/v2/repositories/$IMAGE/tags?page_size=1&ordering=last_updated" \
             | jq -r '.results[0].name // "1.0.0"')
           echo "Latest tag: $latest"
@@ -32,25 +32,25 @@ jobs:
           echo "Next tag: $NEXT_TAG"
       - name: Build & push Gateway
         run: |
-          docker build --no-cache -f apps/gateway/Dockerfile -t $NAMESPACE/smarzzle-gateway:$NEXT_TAG .
-          docker push $NAMESPACE/smarzzle-gateway:$NEXT_TAG
+          docker build --no-cache -f apps/gateway/Dockerfile -t $NAMESPACE/sma-gateway:$NEXT_TAG .
+          docker push $NAMESPACE/sma-gateway:$NEXT_TAG
       - name: Build & push Authentication
         run: |
-          docker build --no-cache -f apps/authentication/Dockerfile -t $NAMESPACE/smarzzle-authentication:$NEXT_TAG .
-          docker push $NAMESPACE/smarzzle-authentication:$NEXT_TAG
+          docker build --no-cache -f apps/authentication/Dockerfile -t $NAMESPACE/sma-authentication:$NEXT_TAG .
+          docker push $NAMESPACE/sma-authentication:$NEXT_TAG
       - name: Build & push Customers
         run: |
-          docker build --no-cache -f apps/customers/Dockerfile -t $NAMESPACE/smarzzle-customers:$NEXT_TAG .
-          docker push $NAMESPACE/smarzzle-customers:$NEXT_TAG
+          docker build --no-cache -f apps/customers/Dockerfile -t $NAMESPACE/sma-customers:$NEXT_TAG .
+          docker push $NAMESPACE/sma-customers:$NEXT_TAG
       - name: Build & push Onboarding
         run: |
-          docker build --no-cache -f apps/onboarding/Dockerfile -t $NAMESPACE/smarzzle-onboarding:$NEXT_TAG .
-          docker push $NAMESPACE/smarzzle-onboarding:$NEXT_TAG
+          docker build --no-cache -f apps/onboarding/Dockerfile -t $NAMESPACE/sma-onboarding:$NEXT_TAG .
+          docker push $NAMESPACE/sma-onboarding:$NEXT_TAG
       - name: Build & push Notifications
         run: |
-          docker build --no-cache -f apps/notifications/Dockerfile -t $NAMESPACE/smarzzle-notifications:$NEXT_TAG .
-          docker push $NAMESPACE/smarzzle-notifications:$NEXT_TAG
+          docker build --no-cache -f apps/notifications/Dockerfile -t $NAMESPACE/sma-notifications:$NEXT_TAG .
+          docker push $NAMESPACE/sma-notifications:$NEXT_TAG
       - name: Build & push Admin
         run: |
-          docker build --no-cache -f apps/admin/Dockerfile -t $NAMESPACE/smarzzle-admin:$NEXT_TAG .
-          docker push $NAMESPACE/smarzzle-admin:$NEXT_TAG
+          docker build --no-cache -f apps/admin/Dockerfile -t $NAMESPACE/sma-admin:$NEXT_TAG .
+          docker push $NAMESPACE/sma-admin:$NEXT_TAG
