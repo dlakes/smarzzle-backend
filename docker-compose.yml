@@ -1,0 +1,111 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:16
+    restart: always
+    ports:
+      - '5432:5432'
+    env_file:
+      - .env
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  gateway:
+    container_name: gateway
+    build:
+      context: .
+      dockerfile: apps/gateway/Dockerfile
+      target: development
+    command: yarn run start:prod:gateway
+    ports:
+      - '3000:3000'
+    env_file:
+      - .env
+    depends_on:
+      - authentication
+      - customers
+      - notifications
+      - onboarding
+      - admin
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+
+  admin:
+    container_name: admin
+    build:
+      context: .
+      dockerfile: apps/admin/Dockerfile
+      target: development
+    command: yarn run start:prod:admin
+    ports:
+      -  "4000:4000"
+    env_file:
+      - .env
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+
+  authentication:
+    container_name: authentication
+    build:
+      context: .
+      dockerfile: apps/authentication/Dockerfile
+      target: development
+    command: yarn run start:prod:authentication
+    ports:
+      -  "4001:4001"
+    env_file:
+      - .env
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+
+  customers:
+    container_name: customers
+    build:
+      context: .
+      dockerfile: apps/customers/Dockerfile
+      target: development
+    command: yarn run start:prod:customers
+    ports:
+      -  "4002:4002"
+    env_file:
+      - .env
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+
+  notifications:
+    container_name: notifications
+    build:
+      context: .
+      dockerfile: apps/notifications/Dockerfile
+      target: development
+    command: yarn run start:prod:notifications
+    ports:
+      -  "4003:4003"
+    env_file:
+      - .env
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+
+  onboarding:
+    container_name: onboarding
+    build:
+      context: .
+      dockerfile: apps/onboarding/Dockerfile
+      target: development
+    command: yarn run start:prod:onboarding
+    ports:
+      -  "4004:4004"
+    env_file:
+      - .env
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+
+volumes:
+  db_data:

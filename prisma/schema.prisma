@@ -1,0 +1,163 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  first_name      String?    @db.VarChar(100)
+  last_name       String?   @db.VarChar(100)
+  email           String   @db.VarChar
+  phone_number    String?    @db.VarChar(100)
+  password_digest String   @db.VarChar
+  token           String?
+  avatar          String?
+  is_verified     Boolean   @default(false)
+  last_login_at   DateTime? @db.Timestamp(6)
+  dob             DateTime? @db.Date
+  gender          String?   @db.VarChar
+  primary_role    String?   @db.VarChar
+  state_of_choice String?   @db.VarChar
+  lga_of_choice    String?   @db.VarChar
+  no_of_bedrooms  Int?   @default(0)
+  property_type   String?   @db.VarChar
+  budget          Decimal   @default(0) @db.Decimal(10, 2)
+  id_link         String?   @db.VarChar
+  otp_secret_key  String?   @db.VarChar
+  is_deleted      Boolean   @default(false)
+  deleted_at      DateTime? @db.Timestamp(6)
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @default(now()) @updatedAt
+
+  properties Property[]
+  notifications Notification[]
+  @@map("users")
+}
+
+model Oauth {
+  no           Int      @id @default(autoincrement())
+  email        String?  @db.VarChar
+  role         String?  @db.VarChar
+  iat          String?  @db.VarChar
+  exp          String?  @db.VarChar
+  userId       String?  @db.VarChar
+  expiresAt    DateTime @default(now())
+  refreshToken String?  @db.VarChar
+  created_at   DateTime @default(now())
+  updated_at   DateTime @default(now()) @updatedAt
+
+  @@map("oauths")
+}
+
+model PasswordReset {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id    String   @db.Uuid
+  token      String   @db.VarChar
+  used       Boolean  @default(false)
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now()) @updatedAt
+
+  @@map("password_reset")
+}
+
+model Property {
+  id             String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id        String  @db.Uuid
+  type           String? @db.VarChar
+  street_address String? @db.VarChar
+  landmark       String? @db.VarChar
+  state          String? @db.VarChar
+  lga            String? @db.VarChar
+  price          Decimal?  @db.Decimal(10, 2)
+  description    String? @db.VarChar
+  photos         String? @db.VarChar
+
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now()) @updatedAt
+
+  users      User     @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([user_id], map: "index_user_properties_on_user_id")
+  @@map("properties")
+}
+
+model PropertyAmenities {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name    String   @db.VarChar
+  description      String   @db.VarChar
+  icon       String   @db.VarChar
+  
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now()) @updatedAt
+
+  @@map("property_amenities")
+}
+
+model WebhookLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  type       String
+  payload    Json?
+  status     String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("webhook_logs")
+}
+
+model Notification {
+  id          String   @id @default(uuid()) @db.Uuid
+  user_id     String   @db.Uuid
+  category    String   @db.VarChar(255)
+  title       String   @db.VarChar(255)
+  description String?  @db.VarChar(500)
+  reference   String?  @db.VarChar(255)
+  others      Json?
+  read_status Boolean  @default(false)
+  created_at  DateTime @default(now())
+  updated_at  DateTime @default(now()) @updatedAt
+
+  user User @relation(fields: [user_id], references: [id])
+
+  @@map("notifications")
+}
+
+model Configuration {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique @db.VarChar(190)
+  value       String?
+  description String?
+
+  @@map("configurations")
+}
+
+model Admin {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  first_name      String?    @db.VarChar(100)
+  last_name       String?   @db.VarChar(100)
+  email           String   @db.VarChar
+  phone_number    String?    @db.VarChar(100)
+  password_digest String   @db.VarChar
+  token           String?
+  avatar          String?
+  is_verified     Boolean   @default(false)
+  last_login_at   DateTime? @db.Timestamp(6)
+  gender          String?   @db.VarChar
+  primary_role    String?   @db.VarChar
+  
+  is_deleted      Boolean   @default(false)
+  deleted_at      DateTime? @db.Timestamp(6)
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @default(now()) @updatedAt
+
+  @@map("admin")
+}

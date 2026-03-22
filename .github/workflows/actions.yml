@@ -1,0 +1,56 @@
+name: Build and Push Docker Images
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    env:
+      NAMESPACE: phenmy
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Log in to Docker Hub
+        run: echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+
+      - name: Get next version tag
+        id: version
+        run: |
+          IMAGE="$NAMESPACE/smarzzle-gateway"
+          latest=$(curl -s "https://hub.docker.com/v2/repositories/$IMAGE/tags?page_size=1&ordering=last_updated" \
+            | jq -r '.results[0].name // "1.0.0"')
+          echo "Latest tag: $latest"
+          IFS='.' read -r major minor patch <<< "$latest"
+          patch=$((patch + 1))
+          NEXT_TAG="$major.$minor.$patch"
+          echo "NEXT_TAG=$NEXT_TAG" >> $GITHUB_ENV
+          echo "Next tag: $NEXT_TAG"
+      - name: Build & push Gateway
+        run: |
+          docker build --no-cache -f apps/gateway/Dockerfile -t $NAMESPACE/smarzzle-gateway:$NEXT_TAG .
+          docker push $NAMESPACE/smarzzle-gateway:$NEXT_TAG
+      - name: Build & push Authentication
+        run: |
+          docker build --no-cache -f apps/authentication/Dockerfile -t $NAMESPACE/smarzzle-authentication:$NEXT_TAG .
+          docker push $NAMESPACE/smarzzle-authentication:$NEXT_TAG
+      - name: Build & push Customers
+        run: |
+          docker build --no-cache -f apps/customers/Dockerfile -t $NAMESPACE/smarzzle-customers:$NEXT_TAG .
+          docker push $NAMESPACE/smarzzle-customers:$NEXT_TAG
+      - name: Build & push Onboarding
+        run: |
+          docker build --no-cache -f apps/onboarding/Dockerfile -t $NAMESPACE/smarzzle-onboarding:$NEXT_TAG .
+          docker push $NAMESPACE/smarzzle-onboarding:$NEXT_TAG
+      - name: Build & push Notifications
+        run: |
+          docker build --no-cache -f apps/notifications/Dockerfile -t $NAMESPACE/smarzzle-notifications:$NEXT_TAG .
+          docker push $NAMESPACE/smarzzle-notifications:$NEXT_TAG
+      - name: Build & push Admin
+        run: |
+          docker build --no-cache -f apps/admin/Dockerfile -t $NAMESPACE/smarzzle-admin:$NEXT_TAG .
+          docker push $NAMESPACE/smarzzle-admin:$NEXT_TAG

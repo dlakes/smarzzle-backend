@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/gateway/src",
+  "monorepo": true,
+  "root": "apps/gateway",
+  "compilerOptions": {
+    "webpack": true,
+    "tsConfigPath": "apps/gateway/tsconfig.app.json"
+  },
+  "projects": {
+    "gateway": {
+      "type": "application",
+      "root": "apps/gateway",
+      "entryFile": "main",
+      "sourceRoot": "apps/gateway/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/gateway/tsconfig.app.json"
+      }
+    },
+    "onboarding": {
+      "type": "application",
+      "root": "apps/onboarding",
+      "entryFile": "main",
+      "sourceRoot": "apps/onboarding/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/onboarding/tsconfig.app.json"
+      }
+    },
+    "authentication": {
+      "type": "application",
+      "root": "apps/authentication",
+      "entryFile": "main",
+      "sourceRoot": "apps/authentication/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/authentication/tsconfig.app.json"
+      }
+    },
+    "logging": {
+      "type": "application",
+      "root": "apps/logging",
+      "entryFile": "main",
+      "sourceRoot": "apps/logging/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/logging/tsconfig.app.json"
+      }
+    },
+    "payment": {
+      "type": "application",
+      "root": "apps/payment",
+      "entryFile": "main",
+      "sourceRoot": "apps/payment/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/payment/tsconfig.app.json"
+      }
+    },
+    "stores": {
+      "type": "application",
+      "root": "apps/stores",
+      "entryFile": "main",
+      "sourceRoot": "apps/stores/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/stores/tsconfig.app.json"
+      }
+    },
+    "notifications": {
+      "type": "application",
+      "root": "apps/notifications",
+      "entryFile": "main",
+      "sourceRoot": "apps/notifications/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/notifications/tsconfig.app.json",
+        "assets": [
+          {
+            "include": "**/*.json",
+            "outDir": "dist/apps/notifications"
+          }
+        ]
+      }
+    },
+    "customers": {
+      "type": "application",
+      "root": "apps/customers",
+      "entryFile": "main",
+      "sourceRoot": "apps/customers/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/customers/tsconfig.app.json"
+      }
+    },
+    "shoppers": {
+      "type": "application",
+      "root": "apps/shoppers",
+      "entryFile": "main",
+      "sourceRoot": "apps/shoppers/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/shoppers/tsconfig.app.json"
+      }
+    },
+    "admin": {
+      "type": "application",
+      "root": "apps/admin",
+      "entryFile": "main",
+      "sourceRoot": "apps/admin/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/admin/tsconfig.app.json"
+      }
+    },
+    "dispatch": {
+      "type": "application",
+      "root": "apps/dispatch",
+      "entryFile": "main",
+      "sourceRoot": "apps/dispatch/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/dispatch/tsconfig.app.json"
+      }
+    }
+  }
+}
